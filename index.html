@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Find Your Calm</title>
+<title>Neuramicus - Find Your Calm</title>
 
 <style>
 * {
@@ -17,7 +17,7 @@ body {
     background: linear-gradient(to right, #eef2f7, #dfe7f1);
 }
 
-/* NAVBAR */
+/* NAV */
 nav {
     display: flex;
     justify-content: space-between;
@@ -32,7 +32,6 @@ nav button {
     padding: 10px 20px;
     border-radius: 20px;
     border: none;
-    margin-left: 10px;
     cursor: pointer;
 }
 
@@ -50,9 +49,9 @@ nav button {
 /* HERO */
 .hero {
     display: flex;
-    align-items: center;
     justify-content: space-between;
     padding: 60px;
+    align-items: center;
 }
 
 .hero-text {
@@ -60,7 +59,7 @@ nav button {
 }
 
 .hero h1 {
-    font-size: 50px;
+    font-size: 45px;
 }
 
 .hero span {
@@ -72,22 +71,14 @@ nav button {
     color: #555;
 }
 
-.hero-buttons button {
-    margin-right: 10px;
-    padding: 12px 20px;
-    border-radius: 20px;
-    border: none;
-    cursor: pointer;
-}
-
 .hero-img {
-    width: 400px;
-    height: 300px;
+    width: 350px;
+    height: 250px;
     background: linear-gradient(45deg, #ffe0b2, #90caf9);
     border-radius: 20px;
 }
 
-/* SECTION */
+/* CARDS */
 .section {
     text-align: center;
     padding: 50px 20px;
@@ -100,13 +91,12 @@ nav button {
     margin-top: 40px;
 }
 
-/* CARD */
 .card {
-    width: 300px;
+    width: 280px;
     border-radius: 20px;
-    overflow: hidden;
     background: white;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
     transition: 0.3s;
 }
 
@@ -115,7 +105,7 @@ nav button {
 }
 
 .card-top {
-    height: 150px;
+    height: 120px;
 }
 
 .red { background: #ff4d4d; }
@@ -124,23 +114,38 @@ nav button {
 
 .card-body {
     padding: 20px;
-    text-align: left;
 }
 
-.card h3 {
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: #666;
-    font-size: 14px;
-}
-
-.card a {
-    display: inline-block;
+.card button {
     margin-top: 10px;
-    text-decoration: none;
-    font-weight: bold;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background: #6a5acd;
+    color: white;
+}
+
+/* BREATHING TOOL */
+.breathing {
+    display: none;
+    text-align: center;
+    padding: 50px;
+}
+
+.circle {
+    width: 150px;
+    height: 150px;
+    background: #6a5acd;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: breathe 8s infinite;
+}
+
+@keyframes breathe {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
 }
 
 /* RESPONSIVE */
@@ -161,61 +166,69 @@ nav button {
 <body>
 
 <nav>
-    <h2>Find Your Calm</h2>
+    <h2>Neuramicus</h2>
     <div>
-        <button class="primary">Fidget Tools</button>
-        <button class="secondary">Journaling</button>
+        <button class="primary" onclick="showBreathing()">Start Tool</button>
     </div>
 </nav>
 
 <section class="hero">
     <div class="hero-text">
-        <h1>Find Your <br><span>Inner Calm.</span></h1>
-        <p>A playful space designed to help you regulate emotions, regain focus, and relax.</p>
-        <div class="hero-buttons">
-            <button class="primary">Start Fidgeting</button>
-            <button class="secondary">Open Journal</button>
-        </div>
+        <h1>Find Your <br><span>Inner Calm</span></h1>
+        <p>Eco-friendly sensory tiles designed to help students and professionals manage stress, anxiety and focus.</p>
+        <button class="primary" onclick="showBreathing()">Start Breathing Tool</button>
     </div>
-
     <div class="hero-img"></div>
 </section>
 
 <section class="section">
     <h1>How Are You Feeling?</h1>
-    <p>Choose a color that matches your mood.</p>
 
     <div class="cards">
-
         <div class="card">
             <div class="card-top red"></div>
             <div class="card-body">
-                <h3>Feeling Stressed?</h3>
-                <p>Use calming tools to relax your mind.</p>
-                <a href="#">Open Tool →</a>
+                <h3>Stressed</h3>
+                <p>Calm your mind with guided breathing.</p>
+                <button onclick="showBreathing()">Open Tool</button>
             </div>
         </div>
 
         <div class="card">
             <div class="card-top blue"></div>
             <div class="card-body">
-                <h3>Need Focus?</h3>
-                <p>Improve concentration with focus tools.</p>
-                <a href="#">Open Tool →</a>
+                <h3>Need Focus</h3>
+                <p>Improve concentration and clarity.</p>
+                <button onclick="alert('Focus mode coming soon')">Open Tool</button>
             </div>
         </div>
 
         <div class="card">
             <div class="card-top yellow"></div>
             <div class="card-body">
-                <h3>Feeling Anxious?</h3>
-                <p>Reduce anxiety with guided tools.</p>
-                <a href="#">Open Tool →</a>
+                <h3>Anxious</h3>
+                <p>Reduce anxiety with grounding tools.</p>
+                <button onclick="showBreathing()">Open Tool</button>
             </div>
         </div>
-
     </div>
 </section>
+
+<section class="breathing" id="breathing">
+    <h1>Box Breathing</h1>
+    <p>Follow the circle: Inhale → Hold → Exhale → Hold</p>
+    <div class="circle"></div>
+</section>
+
+<script>
+function showBreathing() {
+    document.getElementById("breathing").style.display = "block";
+    window.scrollTo({
+        top: document.getElementById("breathing").offsetTop,
+        behavior: "smooth"
+    });
+}
+</script>
 
 </body>
 </html>
